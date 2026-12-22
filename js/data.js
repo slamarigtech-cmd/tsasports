@@ -18,7 +18,11 @@ const DEFAULT_SETTINGS = {
   smtpUser: '',
   smtpPass: '',
   fromEmail: 'TSA Sports Campaign Council <noreply@tsasports.org>',
-  emailAutoSend: true
+  emailAutoSend: true,
+  heroBadge: '⚽ Unity • Sports • Progress',
+  heroDesc: 'Welcome to the TSA Sports Campaign Council — Mobilization Directorate. Complete your official registration form online, receive your digital membership ID card with QR verification, and let administrators manage, approve, print, and export records in PDF, Excel, CSV, and JSON.',
+  heroCardTitle: 'FOOTBALL COMPETITION',
+  heroCardDesc: 'Register directly using our official Office Note Directorate Form with passport photo upload & digital attestation signature.'
 };
 
 const SEED_NEWS = [
