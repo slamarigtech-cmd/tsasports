@@ -48,9 +48,9 @@
     <div class="hero">
       <div class="hero-inner">
         <div>
-          <div class="hero-badge">&#9917; Unity &bull; Sports &bull; Progress</div>
+          <div class="hero-badge" id="homeHeroBadge">&#9917; Unity &bull; Sports &bull; Progress</div>
           <h2>Official <span>Member Registration</span> &amp; Directorate Portal</h2>
-          <p>
+          <p id="homeHeroDesc">
             Welcome to the TSA Sports Campaign Council — Mobilization Directorate. Complete your official registration form online, receive your digital membership ID card with QR verification, and let administrators manage, approve, print, and export records in PDF, Excel, CSV, and JSON.
           </p>
           <div class="hero-actions">
@@ -60,8 +60,8 @@
         </div>
         <div class="hero-card">
           <div style="font-size:3rem;margin-bottom:0.5rem;">&#9917;</div>
-          <h3 style="color:var(--tsa-yellow);font-size:1.25rem;margin-bottom:0.4rem;">FOOTBALL COMPETITION</h3>
-          <p style="font-size:0.88rem;opacity:0.9;margin-bottom:1.1rem;">
+          <h3 id="homeHeroCardTitle" style="color:var(--tsa-yellow);font-size:1.25rem;margin-bottom:0.4rem;">FOOTBALL COMPETITION</h3>
+          <p id="homeHeroCardDesc" style="font-size:0.88rem;opacity:0.9;margin-bottom:1.1rem;">
             Register directly using our official Office Note Directorate Form with passport photo upload &amp; digital attestation signature.
           </p>
           <button class="btn btn-yellow btn-sm" onclick="switchView('admin')">Open Admin Dashboard &rarr;</button>
@@ -241,10 +241,15 @@
               <input class="paper-input" type="text" id="regAcctNo" placeholder="10-digit account number" />
             </div>
 
+            <div class="paper-field">
+              <label for="regAcctName">Account Name</label>
+              <input class="paper-input" type="text" id="regAcctName" placeholder="Full account holder name" />
+            </div>
+
             <div class="extra-grid">
               <div class="paper-field">
                 <label for="regBankName">Bank Name</label>
-                <select class="paper-input" id="regBankName">
+                <select class="paper-input" id="regBankName" onchange="toggleManualBank(this.value)">
                   <option value="">-- Select Bank --</option>
                   <option>Access Bank</option>
                   <option>First Bank</option>
@@ -260,8 +265,9 @@
                   <option>PalmPay</option>
                   <option>Kuda Bank</option>
                   <option>Moniepoint</option>
-                  <option>Other</option>
+                  <option value="Other">Other</option>
                 </select>
+                <input class="paper-input" type="text" id="regBankManual" placeholder="Enter your bank name manually" style="display:none;margin-top:0.45rem;" />
               </div>
               <div class="paper-field">
                 <label for="regRole">Role / Position</label>
@@ -590,6 +596,27 @@
                     </label>
                     <button type="button" class="btn btn-danger btn-sm" onclick="clearCustomLogo()">Remove Custom Logo</button>
                     <img id="logoPreviewThumb" src="" alt="" style="height:40px;display:none;border-radius:6px;border:1px solid #cbd5e1;" />
+                  </div>
+                  <div style="grid-column:1 / -1;border-top:1px solid #e2e8f0;padding-top:0.9rem;margin-top:0.2rem;">
+                    <h4 style="color:var(--tsa-green-dark);margin-bottom:0.65rem;">Homepage Descriptions</h4>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                      <div>
+                        <label style="font-size:0.8rem;font-weight:700;">Hero Badge Text</label>
+                        <input type="text" id="setHeroBadge" class="ctrl-input" style="width:100%;" />
+                      </div>
+                      <div>
+                        <label style="font-size:0.8rem;font-weight:700;">Right Card Title</label>
+                        <input type="text" id="setHeroCardTitle" class="ctrl-input" style="width:100%;" />
+                      </div>
+                      <div style="grid-column:1 / -1;">
+                        <label style="font-size:0.8rem;font-weight:700;">Main Hero Description</label>
+                        <textarea id="setHeroDesc" class="ctrl-input" rows="2" style="width:100%;"></textarea>
+                      </div>
+                      <div style="grid-column:1 / -1;">
+                        <label style="font-size:0.8rem;font-weight:700;">Right Card Description</label>
+                        <textarea id="setHeroCardDesc" class="ctrl-input" rows="2" style="width:100%;"></textarea>
+                      </div>
+                    </div>
                   </div>
                   <div style="grid-column:1 / -1;border-top:1px solid #e2e8f0;padding-top:0.9rem;margin-top:0.2rem;">
                     <h4 style="color:var(--tsa-green-dark);margin-bottom:0.65rem;">Mail (SMTP) Configuration Settings</h4>
