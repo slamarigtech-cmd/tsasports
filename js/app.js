@@ -564,22 +564,49 @@ function renderAdminGate() {
   document.getElementById('adminDashboardSection').style.display = adminLoggedIn ? 'block' : 'none';
 }
 
-function handleAdminLogin(e) {
+async function handleAdminLogin(e) {
   e.preventDefault();
   const user = document.getElementById('adminUser').value.trim();
   const pass = document.getElementById('adminPass').value;
+
+  if (window.location.protocol.startsWith('http')) {
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: user, password: pass })
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        adminLoggedIn = true;
+        if (data.token) sessionStorage.setItem('tsa_admin_token', data.token);
+        renderAdminGate();
+        refreshAdmin();
+        showToast('Welcome back, Directorate Admin!');
+        return;
+      }
+      showToast(data.error || 'Invalid admin username or password.', true);
+      return;
+    } catch {
+      showToast('Could not reach server for admin login.', true);
+      return;
+    }
+  }
+
+  // Offline file:// fallback only
   if (user === 'admin' && pass === 'admin123') {
     adminLoggedIn = true;
     renderAdminGate();
     refreshAdmin();
-    showToast('Welcome back, Directorate Admin!');
+    showToast('Logged in locally (offline mode).');
   } else {
-    showToast('Invalid credentials. Use admin / admin123', true);
+    showToast('Invalid credentials.', true);
   }
 }
 
 function logoutAdmin() {
   adminLoggedIn = false;
+  sessionStorage.removeItem('tsa_admin_token');
   selectedIds.clear();
   renderAdminGate();
   showToast('Logged out of Admin Portal.');
