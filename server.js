@@ -4,18 +4,74 @@ const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
 const nodemailer = require('nodemailer');
+const crypto = require('crypto');
 const { Pool } = require('pg');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_USER = process.env.ADMIN_USERNAME || 'admin';
 const ADMIN_PASS = process.env.ADMIN_PASSWORD || 'admin123';
+const TOKEN_SECRET = process.env.TOKEN_SECRET || crypto.randomBytes(32).toString('hex');
 const USE_PG = Boolean(process.env.DATABASE_URL);
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 
+// Security headers & disable Express fingerprinting
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
+
+// Simple in-memory rate limiter
+const rateBuckets = new Map();
+function rateLimit(maxHits, windowMs) {
+  return (req, res, next) => {
+    const key = `${req.ip}:${req.path}`;
+    const now = Date.now();
+    const bucket = (rateBuckets.get(key) || []).filter((t) => now - t < windowMs);
+    if (bucket.length >= maxHits) {
+      return res.status(429).json({ error: 'Too many requests. Please try again later.' });
+    }
+    bucket.push(now);
+    rateBuckets.set(key, bucket);
+    next();
+  };
+}
+
+function createAdminToken(username) {
+  const payload = Buffer.from(JSON.stringify({ u: username, exp: Date.now() + 12 * 60 * 60 * 1000 })).toString('base64url');
+  const sig = crypto.createHmac('sha256', TOKEN_SECRET).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function verifyAdminToken(token) {
+  if (!token || !token.includes('.')) return false;
+  const [payload, sig] = token.split('.');
+  const expected = crypto.createHmac('sha256', TOKEN_SECRET).update(payload).digest('base64url');
+  const sigBuf = Buffer.from(sig);
+  const expBuf = Buffer.from(expected);
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) return false;
+  try {
+    const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    return data.exp > Date.now();
+  } catch {
+    return false;
+  }
+}
+
+function safeEqual(a, b) {
+  const bufA = Buffer.from(String(a || ''));
+  const bufB = Buffer.from(String(b || ''));
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
 app.use(cors());
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: '5mb' }));
 app.use(express.static(__dirname));
 
 // ========== DEFAULT SETTINGS ==========
@@ -415,10 +471,11 @@ app.delete('/api/members/:id', async (req, res) => {
 });
 
 // ========== ADMIN AUTH, BROADCAST & AUDIT ==========
-app.post('/api/admin/login', (req, res) => {
+app.post('/api/admin/login', rateLimit(10, 15 * 60 * 1000), (req, res) => {
   const { username, password } = req.body;
-  if (username === ADMIN_USER && password === ADMIN_PASS) {
-    return res.json({ ok: true, username });
+  if (safeEqual(username, ADMIN_USER) && safeEqual(password, ADMIN_PASS)) {
+    const token = createAdminToken(username);
+    return res.json({ ok: true, username, token });
   }
   res.status(401).json({ ok: false, error: 'Invalid credentials' });
 });
