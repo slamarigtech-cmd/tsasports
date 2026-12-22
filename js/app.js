@@ -475,14 +475,18 @@ function renderPortalResult(m) {
     </div>
     <div class="card" style="margin-top:1.25rem;">
       <h3 style="color:var(--tsa-green-dark);font-size:1.05rem;margin-bottom:0.75rem;">Directorate News &amp; Updates</h3>
-      ${getNews().slice(0, 3).map((n) => `
-        <div style="padding:0.6rem 0;border-bottom:1px solid #e2e8f0;">
-          <span class="badge badge-approved">${escapeHtml(n.tag || 'Update')}</span>
-          <strong style="margin-left:0.4rem;">${escapeHtml(n.title)}</strong>
-          <small style="color:var(--text-muted);margin-left:0.4rem;">${escapeHtml(n.date || '')}</small>
-          <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0.2rem;">${escapeHtml(n.body)}</p>
-        </div>
-      `).join('')}
+      <div class="news-grid-3" style="margin-top:0.5rem;">
+        ${getNews().slice(0, 6).map((n) => `
+          <div class="feature-card" style="padding:1rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+              <span class="badge badge-approved">${escapeHtml(n.tag || 'Update')}</span>
+              <small style="color:var(--text-muted);">${escapeHtml(n.date || '')}</small>
+            </div>
+            <h3 style="font-size:0.96rem;">${escapeHtml(n.title)}</h3>
+            <p style="font-size:0.82rem;">${escapeHtml(n.body)}</p>
+          </div>
+        `).join('')}
+      </div>
     </div>
   `;
 }
@@ -655,13 +659,16 @@ function renderAdminTable() {
         <td>${escapeHtml(m.acctNo || '—')}</td>
         <td><span class="badge ${badgeClass}">${escapeHtml(m.status)}</span></td>
         <td>
-          <div style="display:flex;gap:0.25rem;flex-wrap:wrap;">
-            <button class="btn btn-outline btn-sm" title="View Details" onclick="viewMemberModal('${m.id}')">&#128065;</button>
-            <button class="btn btn-outline btn-sm" title="Print Form" onclick="printSingleForm('${m.id}')">&#128424;</button>
-            <button class="btn btn-outline btn-sm" title="Print ID Card" onclick="printSingleId('${m.id}')">&#128179;</button>
-            <button class="btn btn-success btn-sm" title="Approve" onclick="setMemberStatus('${m.id}', 'Approved')">&#10003;</button>
-            <button class="btn btn-danger btn-sm" title="Delete" onclick="deleteMember('${m.id}')">&#128465;</button>
-          </div>
+          <select class="ctrl-select" style="min-width:135px;" onchange="handleMemberAction(this, '${m.id}')">
+            <option value="">-- Action --</option>
+            <option value="view">&#128065; View Details</option>
+            <option value="edit">&#9998; Edit Member</option>
+            <option value="printForm">&#128424; Print Form</option>
+            <option value="printId">&#128179; Print ID Card</option>
+            <option value="approve">&#10003; Approve</option>
+            <option value="reject">&#10007; Reject</option>
+            <option value="delete">&#128465; Delete</option>
+          </select>
         </td>
       </tr>
     `;
@@ -671,6 +678,19 @@ function renderAdminTable() {
   if (selectAllEl) {
     selectAllEl.checked = list.length > 0 && list.every((m) => selectedIds.has(m.id));
   }
+}
+
+function handleMemberAction(selectEl, id) {
+  const action = selectEl.value;
+  selectEl.value = '';
+  if (!action) return;
+  if (action === 'view') viewMemberModal(id);
+  else if (action === 'edit') openEditProfileModal(id);
+  else if (action === 'printForm') printSingleForm(id);
+  else if (action === 'printId') printSingleId(id);
+  else if (action === 'approve') setMemberStatus(id, 'Approved');
+  else if (action === 'reject') setMemberStatus(id, 'Rejected');
+  else if (action === 'delete') deleteMember(id);
 }
 
 function toggleSelectMember(id, isChecked) {
