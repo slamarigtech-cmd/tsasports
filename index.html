@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSA Sports Campaign Council — Mobilization Directorate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Export & Analytics Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar no-print">
+    <div class="nav-inner">
+      <a class="brand" href="javascript:void(0)" onclick="switchView('home')">
+        <svg class="brand-ball" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+          <polygon points="50,27 68,40 61,61 39,61 32,40" fill="#0f172a"/>
+          <line x1="50" y1="27" x2="50" y2="6" stroke="#0f172a" stroke-width="3"/>
+          <line x1="68" y1="40" x2="90" y2="33" stroke="#0f172a" stroke-width="3"/>
+          <line x1="61" y1="61" x2="77" y2="82" stroke="#0f172a" stroke-width="3"/>
+          <line x1="39" y1="61" x2="23" y2="82" stroke="#0f172a" stroke-width="3"/>
+          <line x1="32" y1="40" x2="10" y2="33" stroke="#0f172a" stroke-width="3"/>
+        </svg>
+        <div class="brand-text">
+          <h1>TSA SPORTS CAMPAIGN COUNCIL</h1>
+          <span>Mobilization Directorate</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">&#127968; Home</button>
+        <button class="nav-btn" data-view="register" onclick="switchView('register')">&#128221; Register Form</button>
+        <button class="nav-btn" data-view="portal" onclick="switchView('portal')">&#128179; Member Portal</button>
+        <button class="nav-btn" data-view="admin" onclick="switchView('admin')">&#128737; Admin Dashboard</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== VIEW: HOME ========== -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-badge">&#9917; Unity &bull; Sports &bull; Progress</div>
+          <h2>Official <span>Member Registration</span> &amp; Directorate Portal</h2>
+          <p>
+            Welcome to the TSA Sports Campaign Council — Mobilization Directorate. Complete your official registration form online, receive your digital membership ID card with QR verification, and let administrators manage, approve, print, and export records in PDF, Excel, CSV, and JSON.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-yellow" onclick="switchView('register')">&#128221; Fill Registration Form</button>
+            <button class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.4);" onclick="switchView('portal')">&#128269; Check Member Status / ID</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div style="font-size:3rem;margin-bottom:0.5rem;">&#9917;</div>
+          <h3 style="color:var(--tsa-yellow);font-size:1.25rem;margin-bottom:0.4rem;">FOOTBALL COMPETITION</h3>
+          <p style="font-size:0.88rem;opacity:0.9;margin-bottom:1.1rem;">
+            Register directly using our official Office Note Directorate Form with passport photo upload &amp; digital attestation signature.
+          </p>
+          <button class="btn btn-yellow btn-sm" onclick="switchView('admin')">Open Admin Dashboard &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-tile">
+        <div class="num" id="statTotal">0</div>
+        <div class="lbl">Total Registered Members</div>
+      </div>
+      <div class="stat-tile emerald">
+        <div class="num" id="statApproved">0</div>
+        <div class="lbl">Approved Members</div>
+      </div>
+      <div class="stat-tile gold">
+        <div class="num" id="statPending">0</div>
+        <div class="lbl">Pending Verification</div>
+      </div>
+      <div class="stat-tile slate">
+        <div class="num" id="statLgas">0</div>
+        <div class="lbl">LGAs Represented</div>
+      </div>
+    </div>
+
+    <div class="container" style="padding-top:0.5rem;">
+      <h3 style="color:var(--tsa-green-dark);font-size:1.35rem;margin-bottom:0.3rem;">Everything You Need in One Portal</h3>
+      <p style="color:var(--text-muted);font-size:0.92rem;">Built to match the official TSA Sports Campaign Council Directorate Registration Form.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#128221;</div>
+          <h3>Official Directorate Form</h3>
+          <p>Exact replica of the official form: Form No, Passport Photo upload, Full Name, DOB, Phone, LGA, Ward, Polling Unit, PVC No, Account No, and Attestation box.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#9997;</div>
+          <h3>Live Signature Pad</h3>
+          <p>Members can draw their signature directly with mouse or touch inside the yellow attestation box before submitting.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128179;</div>
+          <h3>Digital Member ID Card</h3>
+          <p>Check approval status anytime in the Member Portal, view a printable Member ID Card with QR verification, and print your official form.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128202;</div>
+          <h3>PDF, Excel, CSV &amp; JSON Exports</h3>
+          <p>Admins can print or export ALL members, a SINGLE member, or a CUSTOM selection as Official PDF Forms, PDF Roster, Excel (.xlsx), CSV, JSON, or ID Cards.</p>
+        </div>
+      <div id="homeNewsSection" style="margin-top:2.25rem;">
+        <h3 style="color:var(--tsa-green-dark);font-size:1.35rem;margin-bottom:0.3rem;">Latest News &amp; Updates</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Announcements from the Mobilization Directorate.</p>
+        <div id="homeNewsList" class="features-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VIEW: REGISTRATION FORM ========== -->
+  <section id="view-register" class="view">
+    <div class="container">
+      <div class="form-toolbar no-print">
+        <div>
+          <h2 style="color:var(--tsa-green-dark);font-size:1.3rem;">Official Registration Form</h2>
+          <p style="color:var(--text-muted);font-size:0.84rem;">Complete all fields below and click Submit Registration.</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetRegForm()">&#8634; Clear Form</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchView('portal')">&#128269; Find My Record</button>
+        </div>
+      </div>
+
+      <div id="regClosedBanner" class="card" style="display:none;max-width:820px;margin:0 auto 1.25rem;border-left:5px solid var(--tsa-red);background:#fef2f2;">
+        <h3 style="color:var(--tsa-red);margin-bottom:0.3rem;">&#9888; Registration Currently Closed</h3>
+        <p style="font-size:0.9rem;color:#7f1d1d;">Online member registration has been temporarily turned OFF by the Directorate Admin. Please check back later or lookup an existing record in the Member Portal.</p>
+      </div>
+
+      <form id="regForm" class="paper-form" onsubmit="submitRegistration(event)">
+        <!-- Green Header Banner matching image -->
+        <div class="paper-header">
+          <div class="paper-header-center">
+            <h2 id="formHeaderCouncil">TSA SPORTS CAMPAIGN COUNCIL</h2>
+            <div class="sub-yellow" id="formHeaderDir">MOBILIZATION DIRECTORATE</div>
+            <div class="sub-white" id="formHeaderSub">DIRECTORATE REGISTRATION FORM</div>
+            <div class="motto" id="formHeaderMotto">UNITY &bull; SPORTS &bull; PROGRESS</div>
+            <div class="comp" id="formHeaderComp">FOOTBALL COMPETITION</div>
+          </div>
+          <svg class="paper-ball" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+            <polygon points="50,27 68,40 61,61 39,61 32,40" fill="#0f172a"/>
+            <line x1="50" y1="27" x2="50" y2="6" stroke="#0f172a" stroke-width="3"/>
+            <line x1="68" y1="40" x2="90" y2="33" stroke="#0f172a" stroke-width="3"/>
+            <line x1="61" y1="61" x2="77" y2="82" stroke="#0f172a" stroke-width="3"/>
+            <line x1="39" y1="61" x2="23" y2="82" stroke="#0f172a" stroke-width="3"/>
+            <line x1="32" y1="40" x2="10" y2="33" stroke="#0f172a" stroke-width="3"/>
+            <polygon points="36,8 50,15 64,8 50,4" fill="#0f172a"/>
+            <polygon points="94,30 85,43 92,55 96,42" fill="#0f172a"/>
+            <polygon points="6,30 15,43 8,55 4,42" fill="#0f172a"/>
+            <polygon points="66,93 72,78 85,80 76,90" fill="#0f172a"/>
+            <polygon points="34,93 28,78 15,80 24,90" fill="#0f172a"/>
+          </svg>
+        </div>
+
+        <div class="paper-body">
+          <div class="paper-title-block">
+            <h3>OFFICE NOTE</h3>
+            <p>DIRECTORATE REGISTRATION FORM</p>
+          </div>
+
+          <div class="paper-top-row">
+            <div class="form-no-badge">
+              <span>FORM NO:</span>
+              <input type="text" id="regFormNo" readonly />
+            </div>
+            <label class="passport-box" id="passportBox" title="Click to upload passport photo">
+              <span>PASSPORT<br/>PHOTO</span>
+              <small>Click to upload</small>
+              <input type="file" id="regPhoto" accept="image/*" style="display:none;" onchange="handlePhotoUpload(this)" />
+            </label>
+          </div>
+
+          <div class="paper-fields">
+            <div class="paper-field">
+              <label for="regFullName">Full Name *</label>
+              <input class="paper-input" type="text" id="regFullName" required placeholder="Enter full name" oninput="syncAttestationName()" />
+            </div>
+
+            <div class="paper-field">
+              <label for="regDob">Date of Birth *</label>
+              <input class="paper-input" type="date" id="regDob" required style="max-width:260px;background:#fff;border:1.5px solid #cbd5e1;border-radius:8px;padding:0.45rem 0.65rem;" onchange="syncDobParts(this.value)" />
+              <input type="hidden" id="regDobDay" />
+              <input type="hidden" id="regDobMonth" />
+              <input type="hidden" id="regDobYear" />
+            </div>
+
+            <div class="paper-field">
+              <label for="regPhone">Phone No *</label>
+              <input class="paper-input" type="tel" id="regPhone" required placeholder="e.g. 08031234567" />
+            </div>
+
+            <div class="paper-field">
+              <label for="regState">State *</label>
+              <select class="paper-input" id="regState" required onchange="populateLgaDropdown(this.value)">
+                <option value="Kano">Kano State</option>
+              </select>
+            </div>
+
+            <div class="paper-field">
+              <label for="regLga">LGA (Local Government Area) *</label>
+              <select class="paper-input" id="regLga" required onchange="populateWardDropdown(this.value)">
+                <option value="">-- Select LGA --</option>
+              </select>
+            </div>
+
+            <div class="paper-field">
+              <label for="regWard">Ward *</label>
+              <select class="paper-input" id="regWard" required onchange="populatePuDropdown(this.value)">
+                <option value="">-- Select Ward --</option>
+              </select>
+            </div>
+
+            <div class="paper-field">
+              <label for="regPollingUnit">Polling Unit *</label>
+              <select class="paper-input" id="regPollingUnit" required>
+                <option value="">-- Select Polling Unit --</option>
+              </select>
+            </div>
+
+            <div class="paper-field">
+              <label for="regPvcNo">PVC No</label>
+              <input class="paper-input" type="text" id="regPvcNo" placeholder="Permanent Voter's Card number" />
+            </div>
+
+            <div class="paper-field">
+              <label for="regAcctNo">Acct No</label>
+              <input class="paper-input" type="text" id="regAcctNo" placeholder="10-digit account number" />
+            </div>
+
+            <div class="extra-grid">
+              <div class="paper-field">
+                <label for="regBankName">Bank Name</label>
+                <select class="paper-input" id="regBankName">
+                  <option value="">-- Select Bank --</option>
+                  <option>Access Bank</option>
+                  <option>First Bank</option>
+                  <option>GTBank</option>
+                  <option>UBA</option>
+                  <option>Zenith Bank</option>
+                  <option>Fidelity Bank</option>
+                  <option>Jaiz Bank</option>
+                  <option>TAJBank</option>
+                  <option>Sterling Bank</option>
+                  <option>Union Bank</option>
+                  <option>OPay</option>
+                  <option>PalmPay</option>
+                  <option>Kuda Bank</option>
+                  <option>Moniepoint</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="paper-field">
+                <label for="regRole">Role / Position</label>
+                <select class="paper-input" id="regRole">
+                  <option value="Member">Member</option>
+                  <option value="Player">Player</option>
+                  <option value="Captain / Midfielder">Captain / Midfielder</option>
+                  <option value="Goalkeeper">Goalkeeper</option>
+                  <option value="Defender">Defender</option>
+                  <option value="Striker">Striker</option>
+                  <option value="Coach">Coach</option>
+                  <option value="Team Manager">Team Manager</option>
+                  <option value="Ward Coordinator">Ward Coordinator</option>
+                  <option value="LGA Coordinator">LGA Coordinator</option>
+                  <option value="Mobilization Officer">Mobilization Officer</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="paper-field">
+              <label for="regEmail">Email Address (Optional)</label>
+              <input class="paper-input" type="email" id="regEmail" placeholder="name@example.com" />
+            </div>
+          </div>
+
+          <!-- Yellow Attestation Box matching image -->
+          <div class="attestation-box">
+            <h4>ATTESTATION</h4>
+            <p class="attestation-text">
+              I <input type="text" id="attestNamePreview" class="attestation-name" placeholder="Type your full name" style="background:transparent;border:none;border-bottom:1.5px solid #1e293b;outline:none;font-size:0.92rem;" /> confirm all the information given above is correct and accepted to be a member and part of this movement.
+            </p>
+            <div class="sig-area">
+              <div>
+                <strong style="font-size:0.84rem;display:block;margin-bottom:0.3rem;">Sign: (Draw below)</strong>
+                <div class="sig-pad-wrap">
+                  <canvas id="sigCanvas" width="380" height="84"></canvas>
+                </div>
+                <div class="sig-tools">
+                  <span>Use mouse or finger to sign</span>
+                  <button type="button" class="btn btn-outline btn-sm" style="padding:0.2rem 0.55rem;font-size:0.7rem;" onclick="clearSignaturePad()">Clear Sign</button>
+                </div>
+              </div>
+              <div>
+                <strong style="font-size:0.84rem;display:block;margin-bottom:0.3rem;">Date:</strong>
+                <input class="paper-input" type="date" id="regAttestDate" style="background:#fff;padding:0.45rem 0.6rem;border:1px solid #cbd5e1;border-radius:6px;" />
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:1.75rem;display:flex;justify-content:center;gap:0.8rem;flex-wrap:wrap;" class="no-print">
+            <button type="submit" class="btn btn-primary" style="padding:0.8rem 2.2rem;font-size:0.96rem;">&#10004; Submit Registration</button>
+            <button type="button" class="btn btn-yellow" onclick="window.print()">&#128424; Print Draft Form</button>
+          </div>
+        </div>
+
+        <div class="paper-footer" id="formFooterText">
+          TSA SPORTS CAMPAIGN COUNCIL &mdash; MOBILIZATION DIRECTORATE
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== VIEW: MEMBER PORTAL ========== -->
+  <section id="view-portal" class="view">
+    <div class="container">
+      <div class="portal-search-card">
+        <h2 style="color:var(--tsa-green-dark);font-size:1.35rem;margin-bottom:0.25rem;">Member Self-Service Portal</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Enter your <strong>Form No</strong> (e.g. <code>TSA-2026-0001</code>), <strong>Phone No</strong>, or <strong>Full Name</strong> to view your status, print your official form, or download your digital ID Card.</p>
+        <div class="search-bar">
+          <input type="text" id="portalSearchInput" placeholder="e.g. TSA-2026-0001 or 08031234567" onkeydown="if(event.key==='Enter')searchMemberPortal()" />
+          <button class="btn btn-primary" onclick="searchMemberPortal()">&#128269; Lookup</button>
+        </div>
+      </div>
+      <div id="portalResult"></div>
+    </div>
+  </section>
+
+  <!-- ========== VIEW: ADMIN DASHBOARD ========== -->
+  <section id="view-admin" class="view">
+    <div class="container">
+      <!-- Admin Login Gate -->
+      <div id="adminLoginSection" class="admin-login-box">
+        <div style="text-align:center;margin-bottom:1.25rem;">
+          <div style="font-size:2.4rem;">&#128737;</div>
+          <h2 style="color:var(--tsa-green-dark);font-size:1.35rem;">Admin Portal Sign In</h2>
+          <p style="color:var(--text-muted);font-size:0.84rem;">Default credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+        </div>
+        <form onsubmit="handleAdminLogin(event)">
+          <div style="margin-bottom:0.9rem;">
+            <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.3rem;">Username</label>
+            <input type="text" id="adminUser" class="ctrl-input" style="width:100%;padding:0.65rem 0.85rem;" value="admin" required />
+          </div>
+          <div style="margin-bottom:1.25rem;">
+            <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.3rem;">Password</label>
+            <input type="password" id="adminPass" class="ctrl-input" style="width:100%;padding:0.65rem 0.85rem;" value="admin123" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:0.75rem;">Sign In to Dashboard</button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard Content -->
+      <div id="adminDashboardSection" style="display:none;">
+        <div class="toolbar">
+          <div>
+            <h2 style="color:var(--tsa-green-dark);font-size:1.4rem;">Directorate Admin Dashboard</h2>
+            <p style="color:var(--text-muted);font-size:0.84rem;">Manage registrations, approve members, print official forms &amp; export in PDF, Excel, CSV, or JSON.</p>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn btn-yellow btn-sm" onclick="switchView('register')">+ New Member</button>
+            <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Log Out</button>
+          </div>
+        </div>
+
+        <div class="admin-layout">
+          <aside class="admin-sidebar">
+            <button class="admin-nav-btn active" data-panel="overview" onclick="switchAdminPanel('overview')">&#128202; Overview &amp; Analytics</button>
+            <button class="admin-nav-btn" data-panel="members" onclick="switchAdminPanel('members')">&#128101; Members &amp; Exports</button>
+            <button class="admin-nav-btn" data-panel="geo" onclick="switchAdminPanel('geo')">&#128205; LGAs, Wards &amp; PUs</button>
+            <button class="admin-nav-btn" data-panel="news" onclick="switchAdminPanel('news')">&#128240; News &amp; Updates</button>
+            <button class="admin-nav-btn" data-panel="settings" onclick="switchAdminPanel('settings')">&#9881; Settings, Logo &amp; Mail</button>
+          </aside>
+
+          <div>
+            <!-- Panel: Overview -->
+            <div id="admin-panel-overview" class="admin-panel active">
+              <div class="kpi-grid">
+                <div class="stat-tile"><div class="num" id="kpiTotal">0</div><div class="lbl">Total Members</div></div>
+                <div class="stat-tile emerald"><div class="num" id="kpiApproved">0</div><div class="lbl">Approved</div></div>
+                <div class="stat-tile gold"><div class="num" id="kpiPending">0</div><div class="lbl">Pending</div></div>
+                <div class="stat-tile" style="border-left-color:var(--tsa-red);"><div class="num" id="kpiRejected">0</div><div class="lbl">Rejected</div></div>
+                <div class="stat-tile slate"><div class="num" id="kpiLgas">0</div><div class="lbl">LGAs Covered</div></div>
+              </div>
+
+              <div class="charts-grid">
+                <div class="card">
+                  <h3 style="font-size:1rem;color:var(--tsa-green-dark);margin-bottom:0.75rem;">Registrations by LGA</h3>
+                  <canvas id="lgaChart" height="170"></canvas>
+                </div>
+                <div class="card">
+                  <h3 style="font-size:1rem;color:var(--tsa-green-dark);margin-bottom:0.75rem;">Approval Status</h3>
+                  <canvas id="statusChart" height="170"></canvas>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="font-size:1rem;color:var(--tsa-green-dark);margin-bottom:0.65rem;">Quick Export All Records</h3>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" onclick="printOfficialForms(getMembers())">&#128424; Print All Official Forms (PDF)</button>
+                  <button class="btn btn-outline btn-sm" onclick="exportPdfRoster(getMembers())">&#128196; Download PDF Roster</button>
+                  <button class="btn btn-outline btn-sm" onclick="exportExcel(getMembers(), 'TSA_All_Members')">&#128202; Export All Excel (.xlsx)</button>
+                  <button class="btn btn-outline btn-sm" onclick="exportCsv(getMembers(), 'TSA_All_Members')">&#128221; Export All CSV</button>
+                  <button class="btn btn-outline btn-sm" onclick="exportJson(getMembers(), 'TSA_All_Members')">&#128190; Export All JSON</button>
+                  <button class="btn btn-yellow btn-sm" onclick="printIdCards(getMembers())">&#128179; Print All ID Cards</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel: Members & Exports -->
+            <div id="admin-panel-members" class="admin-panel">
+              <div class="card">
+                <div class="toolbar">
+                  <div class="toolbar-group">
+                    <input type="text" id="adminSearch" class="ctrl-input" placeholder="Search name, form no, phone, PVC..." oninput="renderAdminTable()" style="min-width:230px;" />
+                    <select id="adminStatusFilter" class="ctrl-select" onchange="renderAdminTable()">
+                      <option value="All">All Statuses</option>
+                      <option value="Approved">Approved</option>
+                      <option value="Pending">Pending</option>
+                      <option value="Rejected">Rejected</option>
+                    </select>
+                    <select id="adminLgaFilter" class="ctrl-select" onchange="renderAdminTable()">
+                      <option value="All">All LGAs</option>
+                    </select>
+                  </div>
+                  <div class="toolbar-group">
+                    <button class="btn btn-primary btn-sm" onclick="printOfficialForms(getFilteredMembers())">&#128424; Print Filtered</button>
+                    <button class="btn btn-outline btn-sm" onclick="exportPdfRoster(getFilteredMembers())">PDF Roster</button>
+                    <button class="btn btn-outline btn-sm" onclick="exportExcel(getFilteredMembers(), 'TSA_Filtered')">Excel</button>
+                    <button class="btn btn-outline btn-sm" onclick="exportCsv(getFilteredMembers(), 'TSA_Filtered')">CSV</button>
+                    <button class="btn btn-outline btn-sm" onclick="exportJson(getFilteredMembers(), 'TSA_Filtered')">JSON</button>
+                  </div>
+                </div>
+
+                <!-- Bulk Action Bar (shown when rows are selected) -->
+                <div id="bulkBar" class="bulk-bar" style="display:none;">
+                  <div style="font-size:0.86rem;font-weight:700;color:var(--tsa-green-dark);">
+                    <span id="selectedCount">0</span> member(s) selected
+                  </div>
+                  <div class="toolbar-group">
+                    <button class="btn btn-primary btn-sm" onclick="printOfficialForms(getSelectedMembers())">&#128424; Print Selected Forms</button>
+                    <button class="btn btn-yellow btn-sm" onclick="printIdCards(getSelectedMembers())">&#128179; Print Selected IDs</button>
+                    <button class="btn btn-outline btn-sm" onclick="exportPdfRoster(getSelectedMembers(), 'TSA Selected Members Roster')">PDF</button>
+                    <button class="btn btn-outline btn-sm" onclick="exportExcel(getSelectedMembers(), 'TSA_Selected')">Excel</button>
+                    <button class="btn btn-outline btn-sm" onclick="exportCsv(getSelectedMembers(), 'TSA_Selected')">CSV</button>
+                    <button class="btn btn-outline btn-sm" onclick="exportJson(getSelectedMembers(), 'TSA_Selected')">JSON</button>
+                    <button class="btn btn-success btn-sm" onclick="bulkSetStatus('Approved')">Approve</button>
+                    <button class="btn btn-danger btn-sm" onclick="bulkDelete()">Delete</button>
+                  </div>
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll(this.checked)" /></th>
+                        <th>Form No</th>
+                        <th>Member</th>
+                        <th>Phone</th>
+                        <th>LGA / Ward</th>
+                        <th>PVC No</th>
+                        <th>Acct No</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel: LGAs, Wards & Polling Units -->
+            <div id="admin-panel-geo" class="admin-panel">
+              <div class="card">
+                <h3 style="color:var(--tsa-green-dark);margin-bottom:0.65rem;">Add New State / LGA / Ward / Polling Units</h3>
+                <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.9rem;">Expand beyond the preloaded Kano Central Senatorial District (15 LGAs, 172 Wards, 5,691 PUs).</p>
+                <form onsubmit="addCustomGeoLocation(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem;align-items:end;">
+                  <div>
+                    <label style="font-size:0.78rem;font-weight:700;">State</label>
+                    <input type="text" id="geoState" class="ctrl-input" style="width:100%;" value="Kano" required />
+                  </div>
+                  <div>
+                    <label style="font-size:0.78rem;font-weight:700;">Local Government (LGA)</label>
+                    <input type="text" id="geoLga" class="ctrl-input" style="width:100%;" placeholder="e.g. Bichi" required />
+                  </div>
+                  <div>
+                    <label style="font-size:0.78rem;font-weight:700;">Ward Name</label>
+                    <input type="text" id="geoWard" class="ctrl-input" style="width:100%;" placeholder="e.g. Bichi Central" required />
+                  </div>
+                  <div>
+                    <label style="font-size:0.78rem;font-weight:700;">Polling Units Count</label>
+                    <input type="number" id="geoPuCount" class="ctrl-input" style="width:100%;" value="15" min="1" required />
+                  </div>
+                  <div>
+                    <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">+ Add Location</button>
+                  </div>
+                </form>
+              </div>
+              <div class="card">
+                <h3 style="color:var(--tsa-green-dark);margin-bottom:0.75rem;">Registered LGAs, Wards &amp; Polling Units</h3>
+                <div id="adminGeoSummary"></div>
+              </div>
+            </div>
+
+            <!-- Panel: News & Updates -->
+            <div id="admin-panel-news" class="admin-panel">
+              <div class="card">
+                <h3 style="color:var(--tsa-green-dark);margin-bottom:0.85rem;">Publish News / Update</h3>
+                <form onsubmit="addNewsItem(event)" style="display:grid;gap:0.75rem;">
+                  <div style="display:grid;grid-template-columns:1fr 160px;gap:0.75rem;">
+                    <input type="text" id="newsTitle" class="ctrl-input" placeholder="Announcement headline..." required />
+                    <select id="newsTag" class="ctrl-select">
+                      <option value="Announcement">Announcement</option>
+                      <option value="Update">Update</option>
+                      <option value="Event">Event</option>
+                      <option value="Urgent">Urgent</option>
+                    </select>
+                  </div>
+                  <textarea id="newsBody" class="ctrl-input" rows="3" placeholder="Write the news or update message shown on Homepage and User Profile..." required></textarea>
+                  <div>
+                    <button type="submit" class="btn btn-primary btn-sm">+ Publish Update</button>
+                  </div>
+                </form>
+              </div>
+              <div class="card">
+                <h3 style="color:var(--tsa-green-dark);margin-bottom:0.75rem;">Published Updates</h3>
+                <div id="adminNewsList"></div>
+              </div>
+            </div>
+
+            <!-- Panel: Settings & Backup -->
+            <div id="admin-panel-settings" class="admin-panel">
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+                  <div>
+                    <h3 style="color:var(--tsa-green-dark);">Registration Status (ON / OFF)</h3>
+                    <p style="font-size:0.84rem;color:var(--text-muted);">Turn public member registration open or closed at any time.</p>
+                  </div>
+                  <label style="display:inline-flex;align-items:center;gap:0.6rem;font-weight:700;cursor:pointer;">
+                    <input type="checkbox" id="setRegOpen" style="width:18px;height:18px;" onchange="toggleRegistrationOpen(this.checked)" />
+                    <span id="setRegOpenLabel" style="color:var(--tsa-green-dark);">Registration OPEN</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="color:var(--tsa-green-dark);margin-bottom:0.9rem;">Directorate Form Branding &amp; Custom Logo</h3>
+                <form onsubmit="saveSettingsForm(event)" style="display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;">
+                  <div>
+                    <label style="font-size:0.8rem;font-weight:700;">Council Name</label>
+                    <input type="text" id="setCouncilName" class="ctrl-input" style="width:100%;" />
+                  </div>
+                  <div>
+                    <label style="font-size:0.8rem;font-weight:700;">Directorate Name</label>
+                    <input type="text" id="setDirectorate" class="ctrl-input" style="width:100%;" />
+                  </div>
+                  <div>
+                    <label style="font-size:0.8rem;font-weight:700;">Competition Subtitle</label>
+                    <input type="text" id="setCompetition" class="ctrl-input" style="width:100%;" />
+                  </div>
+                  <div>
+                    <label style="font-size:0.8rem;font-weight:700;">Motto</label>
+                    <input type="text" id="setMotto" class="ctrl-input" style="width:100%;" />
+                  </div>
+                  <div>
+                    <label style="font-size:0.8rem;font-weight:700;">Form Number Prefix</label>
+                    <input type="text" id="setPrefix" class="ctrl-input" style="width:100%;" />
+                  </div>
+                  <div>
+                    <label style="font-size:0.8rem;font-weight:700;">Authorized Secretary Name</label>
+                    <input type="text" id="setSecretary" class="ctrl-input" style="width:100%;" />
+                  </div>
+                  <div style="grid-column:1 / -1;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:0.4rem;">
+                    <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                      &#128444; Upload Custom Logo
+                      <input type="file" accept="image/*" style="display:none;" onchange="handleLogoUpload(this)" />
+                    </label>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="clearCustomLogo()">Remove Custom Logo</button>
+                    <img id="logoPreviewThumb" src="" alt="" style="height:40px;display:none;border-radius:6px;border:1px solid #cbd5e1;" />
+                  </div>
+                  <div style="grid-column:1 / -1;border-top:1px solid #e2e8f0;padding-top:0.9rem;margin-top:0.2rem;">
+                    <h4 style="color:var(--tsa-green-dark);margin-bottom:0.65rem;">Mail (SMTP) Configuration Settings</h4>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                      <div>
+                        <label style="font-size:0.8rem;font-weight:700;">SMTP Host</label>
+                        <input type="text" id="setSmtpHost" class="ctrl-input" style="width:100%;" placeholder="smtp.gmail.com" />
+                      </div>
+                      <div>
+                        <label style="font-size:0.8rem;font-weight:700;">SMTP Port</label>
+                        <input type="text" id="setSmtpPort" class="ctrl-input" style="width:100%;" placeholder="587" />
+                      </div>
+                      <div>
+                        <label style="font-size:0.8rem;font-weight:700;">SMTP Username / Email</label>
+                        <input type="text" id="setSmtpUser" class="ctrl-input" style="width:100%;" placeholder="your-email@gmail.com" />
+                      </div>
+                      <div>
+                        <label style="font-size:0.8rem;font-weight:700;">SMTP App Password</label>
+                        <input type="password" id="setSmtpPass" class="ctrl-input" style="width:100%;" placeholder="••••••••••••" />
+                      </div>
+                      <div style="grid-column:1 / -1;">
+                        <label style="font-size:0.8rem;font-weight:700;">From Email Display Name</label>
+                        <input type="text" id="setFromEmail" class="ctrl-input" style="width:100%;" placeholder="TSA Sports Campaign Council <noreply@tsasports.org>" />
+                      </div>
+                    </div>
+                  </div>
+                  <div style="grid-column:1 / -1;">
+                    <button type="submit" class="btn btn-primary">Save Branding &amp; Mail Settings</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card">
+                <h3 style="color:var(--tsa-green-dark);margin-bottom:0.65rem;">Data Backup &amp; Restore</h3>
+                <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.9rem;">Export your entire member database as JSON backup, import a previously saved backup, or restore sample records.</p>
+                <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+                  <button class="btn btn-outline btn-sm" onclick="exportJson(getMembers(), 'TSA_Backup')">&#128190; Download JSON Backup</button>
+                  <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                    &#128194; Import JSON Backup
+                    <input type="file" accept=".json" style="display:none;" onchange="handleJsonImport(this)" />
+                  </label>
+                  <button class="btn btn-danger btn-sm" onclick="resetDemoData()">&#8634; Reset Sample Data</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      <div id="homeNewsSection" style="margin-top:2.25rem;">
+        <h3 style="color:var(--tsa-green-dark);font-size:1.35rem;margin-bottom:0.3rem;">Latest News &amp; Updates</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Announcements from the Mobilization Directorate.</p>
+        <div id="homeNewsList" class="features-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer no-print">
+    <strong>TSA SPORTS CAMPAIGN COUNCIL &mdash; MOBILIZATION DIRECTORATE</strong> &bull; Unity &bull; Sports &bull; Progress
+  </footer>
+
+  <!-- ========== MEMBER DETAILS MODAL ========== -->
+  <div id="memberModal" class="modal-backdrop no-print" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="font-size:1.05rem;">Member Details</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ========== PRINT AREA ========== -->
+  <div id="printArea"></div>
+
+  <!-- ========== TOAST NOTIFICATIONS ========== -->
+  <div id="toastWrap" class="toast-wrap no-print"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/geo-data.js"></script>
+  <script src="js/exports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
