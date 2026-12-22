@@ -1,6 +1,7 @@
 {
   "name": "tsa-sports-registration",
   "version": "1.0.0",
+  "license": "MIT",
   "description": "TSA Sports Campaign Council - Mobilization Directorate Registration System with Live Database, Email Notifications & Render.com Deployment",
   "main": "server.js",
   "scripts": {
