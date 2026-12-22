@@ -160,7 +160,24 @@ function deleteNewsItem(id) {
 }
 
 // ========== HOME STATS ==========
+function applyHomepageTexts() {
+  const s = getSettings();
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+  setTxt('homeHeroBadge', s.heroBadge);
+  setTxt('homeHeroDesc', s.heroDesc);
+  setTxt('homeHeroCardTitle', s.heroCardTitle);
+  setTxt('homeHeroCardDesc', s.heroCardDesc);
+}
+
+function toggleManualBank(val) {
+  const manual = document.getElementById('regBankManual');
+  if (!manual) return;
+  manual.style.display = val === 'Other' ? 'block' : 'none';
+  if (val !== 'Other') manual.value = '';
+}
+
 function renderHomeStats() {
+  applyHomepageTexts();
   const members = getMembers();
   const approved = members.filter((m) => m.status === 'Approved').length;
   const pending = members.filter((m) => m.status === 'Pending').length;
@@ -324,7 +341,12 @@ function submitRegistration(e) {
     pollingUnit,
     pvcNo: document.getElementById('regPvcNo').value.trim(),
     acctNo: document.getElementById('regAcctNo').value.trim(),
-    bankName: document.getElementById('regBankName').value.trim(),
+    acctName: document.getElementById('regAcctName')?.value.trim() || '',
+    bankName: (() => {
+      const sel = document.getElementById('regBankName').value;
+      if (sel === 'Other') return document.getElementById('regBankManual')?.value.trim() || 'Other';
+      return sel.trim();
+    })(),
     role: document.getElementById('regRole').value.trim(),
     email: document.getElementById('regEmail').value.trim(),
     photo: uploadedPhotoData,
@@ -877,6 +899,10 @@ function loadSettingsForm() {
   setVal('setSmtpUser', s.smtpUser);
   setVal('setSmtpPass', s.smtpPass);
   setVal('setFromEmail', s.fromEmail);
+  setVal('setHeroBadge', s.heroBadge);
+  setVal('setHeroDesc', s.heroDesc);
+  setVal('setHeroCardTitle', s.heroCardTitle);
+  setVal('setHeroCardDesc', s.heroCardDesc);
 }
 
 function saveSettingsForm(e) {
@@ -888,13 +914,18 @@ function saveSettingsForm(e) {
   s.motto = document.getElementById('setMotto').value.trim() || DEFAULT_SETTINGS.motto;
   s.formPrefix = document.getElementById('setPrefix').value.trim() || DEFAULT_SETTINGS.formPrefix;
   s.secretaryName = document.getElementById('setSecretary').value.trim() || DEFAULT_SETTINGS.secretaryName;
+  s.heroBadge = document.getElementById('setHeroBadge')?.value.trim() || DEFAULT_SETTINGS.heroBadge;
+  s.heroDesc = document.getElementById('setHeroDesc')?.value.trim() || DEFAULT_SETTINGS.heroDesc;
+  s.heroCardTitle = document.getElementById('setHeroCardTitle')?.value.trim() || DEFAULT_SETTINGS.heroCardTitle;
+  s.heroCardDesc = document.getElementById('setHeroCardDesc')?.value.trim() || DEFAULT_SETTINGS.heroCardDesc;
   s.smtpHost = document.getElementById('setSmtpHost')?.value.trim() || '';
   s.smtpPort = document.getElementById('setSmtpPort')?.value.trim() || '587';
   s.smtpUser = document.getElementById('setSmtpUser')?.value.trim() || '';
   s.smtpPass = document.getElementById('setSmtpPass')?.value || '';
   s.fromEmail = document.getElementById('setFromEmail')?.value.trim() || '';
   saveSettings(s);
-  showToast('Branding & mail configuration settings saved!');
+  applyHomepageTexts();
+  showToast('Branding, homepage & mail settings saved!');
 }
 
 function handleJsonImport(input) {
