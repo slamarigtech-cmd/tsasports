@@ -238,10 +238,21 @@ button, input, select, textarea {
 .hero-inner {
   max-width: 1320px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  display: grid !important;
+  grid-template-columns: 1.25fr 0.75fr !important;
   gap: 2.5rem;
   align-items: center;
+}
+
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.hero-card p {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .hero-badge {
@@ -1174,7 +1185,111 @@ tbody tr:hover {
 }
 
 /* ========== RESPONSIVE ========== */
+.news-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
 @media (max-width: 960px) {
+  .news-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ========== UNIVERSAL RESPONSIVE COLUMNS ========== */
+@media (max-width: 1024px) {
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem 0.85rem 2.25rem;
+  }
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    position: static;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.4rem;
+    padding: 0.65rem;
+  }
+  .admin-nav-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    width: auto;
+    font-size: 0.82rem;
+    padding: 0.55rem 0.8rem;
+  }
+  .toolbar, .toolbar-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ctrl-input, .ctrl-select {
+    width: 100%;
+    min-width: 0 !important;
+  }
+  .paper-body form,
+  #admin-panel-settings form,
+  #admin-panel-news form,
+  #memberModal form {
+    grid-template-columns: 1fr !important;
+  }
+  .paper-fields {
+    max-width: 100%;
+    margin-top: 0;
+  }
+  .extra-grid, .sig-area {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-stats,
+  .kpi-grid,
+  .features-grid,
+  .news-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .hero h2 {
+    font-size: 1.7rem;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .form-no-badge {
+    min-width: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .passport-box {
+    margin: 0 auto;
+  }
+  .modal-body {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .news-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
   .hero-inner, .admin-layout, .charts-grid {
     grid-template-columns: 1fr;
   }
@@ -1189,6 +1304,93 @@ tbody tr:hover {
   }
   .admin-nav-btn {
     width: auto;
+  }
+}
+
+/* ========== UNIVERSAL RESPONSIVE COLUMNS ========== */
+@media (max-width: 1024px) {
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem 0.85rem 2.25rem;
+  }
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    position: static;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.4rem;
+    padding: 0.65rem;
+  }
+  .admin-nav-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    width: auto;
+    font-size: 0.82rem;
+    padding: 0.55rem 0.8rem;
+  }
+  .toolbar, .toolbar-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ctrl-input, .ctrl-select {
+    width: 100%;
+    min-width: 0 !important;
+  }
+  .paper-body form,
+  #admin-panel-settings form,
+  #admin-panel-news form,
+  #memberModal form {
+    grid-template-columns: 1fr !important;
+  }
+  .paper-fields {
+    max-width: 100%;
+    margin-top: 0;
+  }
+  .extra-grid, .sig-area {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-stats,
+  .kpi-grid,
+  .features-grid,
+  .news-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .hero h2 {
+    font-size: 1.7rem;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .form-no-badge {
+    min-width: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .passport-box {
+    margin: 0 auto;
+  }
+  .modal-body {
+    padding: 1rem;
   }
 }
 
